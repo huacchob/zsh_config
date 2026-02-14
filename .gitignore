@@ -1,2 +1,4 @@
-.undodir/
-*.undodir/
+.zcompdump*
+*.backup
+.DS_Store
+.cache
