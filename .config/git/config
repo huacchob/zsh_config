@@ -12,6 +12,9 @@
     whitespace = error
     preloadindex = true
     editor = vim
+    excludesFile = ~/.config/git/ignore
+    packedgitlimit = 256m
+    packedgitwindowsize = 32m
 
 [alias]
     st = status
@@ -23,6 +26,13 @@
     type = cat-file -t
     dump = cat-file -p
     lg = log --graph --abbrev-commit --decorate --all --pretty=oneline
+    unstage = reset HEAD --
+    amend = commit --amend --no-edit
+    amendp = commit --amend --reset-author
+    up = !git pull --rebase --autostash
+    dsc = diff --stat --color
+    lol = log --graph --decorate --oneline --all
+    wip = !git add -A && git commit -m "WIP"
 
 [blame]
     coloring = highlightRecent
@@ -68,6 +78,7 @@
 [pull]
     rebase = true
     default = current
+    prune = true
 
 [submodule]
     fetchJobs = 16
@@ -75,6 +86,17 @@
 [rebase]
     autoStash = true
     missingCommitsCheck = warn
+    preserve = true
+
+[rerere]
+    enabled = true
+
+[fetch]
+    fsckObjects = true
+    prune = true
+
+[credential]
+    helper = osxkeychain
 
 [pack]
     threads = 0
@@ -85,9 +107,6 @@
     fsckObjects = true
 
 [receive]
-    fsckObjects = true
-
-[fetch]
     fsckObjects = true
 
 [branch]
@@ -134,4 +153,3 @@
 
 [url "git@github.com:huacchob/"]
     insteadOf = "me:"
-
